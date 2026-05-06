@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Mikey! 🎉</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        canvas#fireworks {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 20px;
+            max-width: 900px;
+        }
+
+        .birthday-container {
+            margin-bottom: 60px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 10vw, 5.5rem);
+            font-weight: 900;
+            color: #fbbf24;
+            text-shadow:
+                0 0 20px rgba(251, 191, 36, 0.8),
+                0 0 40px rgba(251, 191, 36, 0.5),
+                0 0 60px rgba(219, 39, 119, 0.4),
+                2px 2px 4px rgba(0, 0, 0, 0.8);
+            letter-spacing: -1px;
+            animation: shimmer 3s ease-in-out infinite, float 4s ease-in-out infinite;
+            line-height: 1.1;
+            margin-bottom: 30px;
+        }
+
+        @keyframes shimmer {
+            0%, 100% {
+                text-shadow:
+                    0 0 20px rgba(251, 191, 36, 0.8),
+                    0 0 40px rgba(251, 191, 36, 0.5),
+                    0 0 60px rgba(219, 39, 119, 0.4),
+                    2px 2px 4px rgba(0, 0, 0, 0.8);
+                color: #fbbf24;
+            }
+            50% {
+                text-shadow:
+                    0 0 30px rgba(251, 191, 36, 1),
+                    0 0 50px rgba(251, 191, 36, 0.7),
+                    0 0 80px rgba(219, 39, 119, 0.6),
+                    0 0 100px rgba(168, 85, 247, 0.4),
+                    2px 2px 4px rgba(0, 0, 0, 0.8);
+                color: #fff;
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .celebration {
+            display: inline-block;
+            margin: 0 10px;
+            animation: bounce 0.8s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-30px); }
+        }
+
+        .coming-soon-box {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(10px);
+            border: 2px solid #fbbf24;
+            border-radius: 20px;
+            padding: 50px 40px;
+            margin: 40px auto;
+            max-width: 600px;
+            box-shadow:
+                0 0 30px rgba(251, 191, 36, 0.2),
+                inset 0 0 20px rgba(251, 191, 36, 0.05);
+            animation: borderGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes borderGlow {
+            0%, 100% {
+                border-color: #fbbf24;
+                box-shadow:
+                    0 0 30px rgba(251, 191, 36, 0.2),
+                    inset 0 0 20px rgba(251, 191, 36, 0.05);
+            }
+            50% {
+                border-color: #db2777;
+                box-shadow:
+                    0 0 50px rgba(219, 39, 119, 0.4),
+                    inset 0 0 30px rgba(219, 39, 119, 0.1);
+            }
+        }
+
+        .coming-soon-box h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 6vw, 3rem);
+            color: #fbbf24;
+            margin-bottom: 30px;
+            text-shadow: 0 0 20px rgba(251, 191, 36, 0.5);
+        }
+
+        .coming-soon-list {
+            list-style: none;
+            text-align: left;
+            display: inline-block;
+        }
+
+        .coming-soon-list li {
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            color: #e2e8f0;
+            margin: 15px 0;
+            padding: 12px 20px;
+            border-radius: 10px;
+            background: rgba(251, 191, 36, 0.05);
+            border-left: 3px solid #fbbf24;
+            animation: slideIn 0.6s ease-out backwards;
+        }
+
+        .coming-soon-list li:nth-child(1) { animation-delay: 0.1s; }
+        .coming-soon-list li:nth-child(2) { animation-delay: 0.2s; }
+        .coming-soon-list li:nth-child(3) { animation-delay: 0.3s; }
+        .coming-soon-list li:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .email-highlight {
+            background: linear-gradient(135deg, #fbbf24, #db2777);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 600;
+        }
+
+        .email-options {
+            font-size: 0.95rem;
+            color: #cbd5e1;
+            margin: 5px 0 0 0;
+        }
+
+        .footer-note {
+            margin-top: 60px;
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+            color: #a1a5af;
+            max-width: 700px;
+            line-height: 1.6;
+            animation: fadeIn 1s ease-in 0.8s backwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            h1 {
+                margin-bottom: 20px;
+            }
+
+            .coming-soon-box {
+                padding: 35px 25px;
+            }
+
+            .celebration {
+                display: block;
+                margin: 5px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="fireworks"></canvas>
+
+    <div class="content">
+        <div class="birthday-container">
+            <h1>
+                <span class="celebration">🎉</span>
+                Happy Birthday Mikey!
+                <span class="celebration">🎉</span>
+            </h1>
+        </div>
+
+        <div class="coming-soon-box">
+            <h2>Coming Soon</h2>
+            <ul class="coming-soon-list">
+                <li>🎨 Your art!</li>
+                <li>🖌️ Your design!</li>
+                <li>📧 Your personalized email
+                    <div class="email-options">
+                        <span class="email-highlight">hello@mikeyvarnum.com</span> or <span class="email-highlight">mikey@mikeyvarnum.com</span> <br>(or one of your choosing!)
+                    </div>
+                </li>
+                <li>✨ Anything else your heart desires!</li>
+            </ul>
+        </div>
+
+        <p class="footer-note">
+            Site lovingly managed by Dan — and Mikey, I'll show you how to make it your own anytime you're ready. 💙
+        </p>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('fireworks');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        class Particle {
+            constructor(x, y) {
+                this.x = x;
+                this.y = y;
+                this.vx = (Math.random() - 0.5) * 12;
+                this.vy = (Math.random() - 0.5) * 12 - 3;
+                this.life = 1;
+                this.decay = Math.random() * 0.015 + 0.01;
+
+                const colors = ['#fbbf24', '#db2777', '#a855f7', '#ec4899', '#f87171', '#60a5fa'];
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+
+                this.size = Math.random() * 3 + 2;
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.vy += 0.2; // gravity
+                this.life -= this.decay;
+            }
+
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.globalAlpha = this.life;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.globalAlpha = 1;
+            }
+        }
+
+        let particles = [];
+
+        function createExplosion(x, y, count = 40) {
+            for (let i = 0; i < count; i++) {
+                particles.push(new Particle(x, y));
+            }
+        }
+
+        // Launch fireworks at random intervals
+        setInterval(() => {
+            const x = Math.random() * canvas.width;
+            const y = Math.random() * (canvas.height * 0.6) + 50;
+            createExplosion(x, y);
+        }, 800);
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            particles = particles.filter(p => p.life > 0);
+
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        // Initial burst on load
+        setTimeout(() => {
+            createExplosion(canvas.width / 2, canvas.height / 3, 80);
+        }, 300);
+    </script>
+</body>
+</html>
